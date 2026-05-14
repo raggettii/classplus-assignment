@@ -24,24 +24,3 @@ A Next.js application that allows users to create and share personalized greetin
 npm install
 npm run dev
 Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## Project Structure
-
-```
-app/
-  page.tsx          # Login / onboarding page
-  home/page.tsx     # Main home page with template grid
-components/
-  TemplateCard.tsx  # Single card with live name+photo overlay
-  PreviewModal.tsx  # Full preview, download, and share
-  PremiumModal.tsx  # Subscription upsell popup
-lib/
-  types.ts          # TypeScript interfaces
-  templates.ts      # Template data + Canvas download utility
-```
-
-## How Image Overlay Works
-
-1. **Live preview (CSS):** Each `TemplateCard` uses absolute-positioned `div` elements layered over a Tailwind gradient background. The user's name and circular profile photo are placed over the card in real time using CSS.
-
-2. **Download (Canvas API):** When the user taps "Download" in the preview modal, `downloadCard()` in `lib/templates.ts` creates an off-screen `<canvas>` element, draws the gradient, clips a circle for the profile image (or renders an initial letter as fallback), draws the name and quote text with word-wrapping, and exports the canvas to a PNG blob for download.
